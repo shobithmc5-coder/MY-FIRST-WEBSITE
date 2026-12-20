@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <radialGradient id="studioGoldBg" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#D6B46A" stop-opacity="0.2"/>
+      <stop offset="48%" stop-color="#191610" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </radialGradient>
+    <linearGradient id="blazerGrad" x1="220" y1="320" x2="580" y2="980" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#251F16"/>
+      <stop offset="45%" stop-color="#12110F"/>
+      <stop offset="100%" stop-color="#070707"/>
+    </linearGradient>
+    <linearGradient id="goldLapel" x1="290" y1="340" x2="490" y2="690" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4EFE5"/>
+      <stop offset="48%" stop-color="#D6B46A"/>
+      <stop offset="100%" stop-color="#B99350" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="shirtIvory" x1="400" y1="346" x2="400" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4EFE5" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#B99350" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#studioGoldBg)"/>
+  <circle cx="400" cy="400" r="290" stroke="#D6B46A" stroke-opacity="0.18" stroke-width="1"/>
+  <!-- Subject Head & Neck Matching Before Pose -->
+  <ellipse cx="400" cy="212" rx="68" ry="86" fill="#211D18" stroke="#D6B46A" stroke-opacity="0.55" stroke-width="1.3"/>
+  <path d="M366 290 L434 290 L444 352 L356 352 Z" fill="#1B1814"/>
+  <!-- Inner Luxury Silk Shirt -->
+  <path d="M356 346 L444 346 L400 664 Z" fill="url(#shirtIvory)" opacity="0.24"/>
+  <!-- Structured Obsidian & Champagne Gold Luxury Blazer -->
+  <path d="M356 346
+           C282 356, 214 384, 184 440
+           L134 748 L228 764 L264 552
+           L234 980 L566 980 L536 552
+           L572 764 L666 748 L616 440
+           C586 384, 518 356, 444 346
+           L400 664 Z"
+        fill="url(#blazerGrad)" stroke="url(#goldLapel)" stroke-width="1.5"/>
+  <!-- Sculpted Peak Lapels -->
+  <path d="M356 348 L400 664 L318 470 L288 438 Z" fill="#191612" stroke="url(#goldLapel)" stroke-width="1.2"/>
+  <path d="M444 348 L400 664 L482 470 L512 438 Z" fill="#191612" stroke="url(#goldLapel)" stroke-width="1.2"/>
+  <!-- Champagne Gold Pocket Square & Button -->
+  <path d="M474 548 L528 548 L528 555 L474 555 Z" fill="#D6B46A" opacity="0.85"/>
+  <path d="M484 548 L498 522 L516 548 Z" fill="#F4EFE5" opacity="0.72"/>
+  <circle cx="400" cy="712" r="7" fill="#D6B46A" stroke="#F4EFE5" stroke-width="1"/>
+  <circle cx="400" cy="792" r="7" fill="#B99350" stroke="#F4EFE5" stroke-opacity="0.7" stroke-width="1"/>
+  <!-- Gold Fit Contour Arcs -->
+  <g stroke="#D6B46A" stroke-opacity="0.46" stroke-width="1" stroke-dasharray="4 7">
+    <path d="M188 446 Q400 474 612 446"/>
+    <path d="M250 628 Q400 652 550 628"/>
+  </g>
+</svg>

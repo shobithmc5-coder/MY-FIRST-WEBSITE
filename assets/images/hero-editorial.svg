@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="72%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#D6B46A" stop-opacity="0.22"/>
+      <stop offset="35%" stop-color="#B99350" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rimLight" cx="78%" cy="22%" r="36%">
+      <stop offset="0%" stop-color="#F4EFE5" stop-opacity="0.16"/>
+      <stop offset="45%" stop-color="#D6B46A" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coatBody" x1="1000" y1="220" x2="1280" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1C18"/>
+      <stop offset="38%" stop-color="#111111"/>
+      <stop offset="100%" stop-color="#060606"/>
+    </linearGradient>
+    <linearGradient id="lapelGold" x1="1020" y1="250" x2="1200" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4EFE5" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#D6B46A" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#B99350" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="contourFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D6B46A" stop-opacity="0.05"/>
+      <stop offset="50%" stop-color="#D6B46A" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#D6B46A" stop-opacity="0.04"/>
+    </linearGradient>
+    <filter id="softBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="fineGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="#080808"/>
+  <rect width="1600" height="900" fill="url(#bgGlow)"/>
+  <rect width="1600" height="900" fill="url(#rimLight)"/>
+
+  <!-- Subtle Architectural Atelier Grid Rings -->
+  <g stroke="url(#contourFade)" stroke-width="0.8" opacity="0.5">
+    <circle cx="1145" cy="450" r="310"/>
+    <circle cx="1145" cy="450" r="395" stroke-dasharray="3 12"/>
+    <line x1="810" y1="450" x2="1480" y2="450" stroke-opacity="0.3"/>
+    <line x1="1145" y1="70" x2="1145" y2="860" stroke-opacity="0.22"/>
+  </g>
+
+  <!-- Soft Halo Behind Figure -->
+  <ellipse cx="1145" cy="410" rx="185" ry="260" fill="#D6B46A" opacity="0.07" filter="url(#softBlur)"/>
+
+  <!-- Sculptural High-Fashion Tailored Silhouette -->
+  <g transform="translate(0, 12)">
+    <!-- Head / Neck Sculptural Form -->
+    <ellipse cx="1142" cy="182" rx="44" ry="56" fill="#151412" stroke="#D6B46A" stroke-opacity="0.35" stroke-width="1"/>
+    <path d="M1118 232 C1116 266, 1110 278, 1094 294 L1190 294 C1174 278, 1168 266, 1166 232 Z" fill="#12110F"/>
+    <!-- Turtleneck Collar -->
+    <path d="M1098 272 Q1142 292 1186 272 L1192 316 Q1142 332 1092 316 Z" fill="#0B0B0B" stroke="#D6B46A" stroke-opacity="0.28" stroke-width="0.9"/>
+
+    <!-- Structured Tailored Overcoat / Blazer -->
+    <path d="M1092 296
+             C1048 308, 996 328, 964 364
+             C934 398, 916 540, 898 710
+             L886 900 L1404 900 L1392 710
+             C1374 540, 1356 398, 1326 364
+             C1294 328, 1242 308, 1192 296
+             L1142 380 Z"
+          fill="url(#coatBody)" stroke="url(#lapelGold)" stroke-width="1.2"/>
+
+    <!-- Sharp Architectural Lapels -->
+    <path d="M1094 300 L1142 528 L1068 386 L1044 368 Z" fill="#141310" stroke="#D6B46A" stroke-opacity="0.58" stroke-width="1"/>
+    <path d="M1190 300 L1142 528 L1216 386 L1240 368 Z" fill="#141310" stroke="#D6B46A" stroke-opacity="0.58" stroke-width="1"/>
+
+    <!-- Center Placket & Minimal Gold Fastening -->
+    <line x1="1142" y1="528" x2="1142" y2="890" stroke="#D6B46A" stroke-opacity="0.24" stroke-width="1"/>
+    <circle cx="1142" cy="596" r="3.5" fill="#D6B46A" filter="url(#fineGlow)"/>
+    <circle cx="1142" cy="672" r="3.5" fill="#B99350" fill-opacity="0.85"/>
+
+    <!-- Sleeve Seams & Tailoring Contours -->
+    <path d="M978 370 C970 510, 962 670, 954 880" stroke="#D6B46A" stroke-opacity="0.22" stroke-width="0.9"/>
+    <path d="M1306 370 C1314 510, 1322 670, 1330 880" stroke="#D6B46A" stroke-opacity="0.22" stroke-width="0.9"/>
+
+    <!-- Precision Fit-Mapping Horizontal Atelier Curves -->
+    <g stroke="#D6B46A" stroke-width="0.75" stroke-dasharray="4 7" opacity="0.5">
+      <path d="M948 368 Q1142 394 1336 368"/>
+      <path d="M936 476 Q1142 508 1348 476"/>
+      <path d="M926 592 Q1142 622 1358 592"/>
+      <path d="M916 716 Q1142 746 1368 716"/>
+    </g>
+
+    <!-- Rim Light Accent Line Along Right Shoulder & Jaw -->
+    <path d="M1176 146 C1190 172, 1188 206, 1168 232" stroke="#F4EFE5" stroke-opacity="0.5" stroke-width="1.3" filter="url(#fineGlow)"/>
+    <path d="M1196 298 C1248 310, 1296 330, 1326 364 C1352 394, 1368 492, 1384 620" stroke="#F4EFE5" stroke-opacity="0.46" stroke-width="1.35" filter="url(#fineGlow)"/>
+  </g>
+
+  <!-- Minimal Gold Framing Ticks (Atelier Drafting Feel) -->
+  <g stroke="#D6B46A" stroke-opacity="0.45" stroke-width="1">
+    <path d="M870 120 H906 M870 120 V156"/>
+    <path d="M1420 120 H1384 M1420 120 V156"/>
+    <path d="M870 790 H906 M870 790 V754"/>
+    <path d="M1420 790 H1384 M1420 790 V754"/>
+  </g>
+</svg>

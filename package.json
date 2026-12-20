@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "three": "^0.187.0"
+  },
+  "scripts": {
+    "build": "esbuild studio.js --bundle --minify --global-name=Studio --outfile=assets/studio.min.js"
+  }
+}

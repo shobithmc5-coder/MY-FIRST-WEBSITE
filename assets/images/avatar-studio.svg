@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <radialGradient id="stageGlow" cx="50%" cy="62%" r="46%">
+      <stop offset="0%" stop-color="#D6B46A" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#0D0D0D" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bodyMatte" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#262522"/>
+      <stop offset="48%" stop-color="#141414"/>
+      <stop offset="100%" stop-color="#0A0A0A"/>
+    </linearGradient>
+    <linearGradient id="goldLine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4EFE5" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#D6B46A" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#B99350" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="plinth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B1915"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#090909"/>
+  <rect width="1600" height="1000" fill="url(#stageGlow)"/>
+
+  <!-- Subtle Horizontal Drafting Guides -->
+  <g stroke="#D6B46A" stroke-opacity="0.16" stroke-width="0.9" stroke-dasharray="4 10">
+    <line x1="80" y1="150" x2="1520" y2="150"/>
+    <line x1="80" y1="278" x2="1520" y2="278"/>
+    <line x1="80" y1="406" x2="1520" y2="406"/>
+    <line x1="80" y1="538" x2="1520" y2="538"/>
+    <line x1="80" y1="840" x2="1520" y2="840"/>
+  </g>
+
+  <!-- Plinth Floor Ellipses -->
+  <ellipse cx="290" cy="852" rx="140" ry="20" fill="url(#plinth)" stroke="#D6B46A" stroke-opacity="0.32"/>
+  <ellipse cx="800" cy="852" rx="140" ry="20" fill="url(#plinth)" stroke="#D6B46A" stroke-opacity="0.42"/>
+  <ellipse cx="1310" cy="852" rx="140" ry="20" fill="url(#plinth)" stroke="#D6B46A" stroke-opacity="0.32"/>
+
+  <!-- FRONT VIEW (Left, x=290) -->
+  <g transform="translate(290, 0)">
+    <ellipse cx="0" cy="186" rx="33" ry="44" fill="url(#bodyMatte)" stroke="url(#goldLine)" stroke-width="1"/>
+    <path d="M-15 228 L15 228 L20 264 L-20 264 Z" fill="url(#bodyMatte)"/>
+    <path d="M-20 264 C-66 272, -104 288, -110 330 L-124 494 C-125 512, -106 516, -98 498 L-84 364 L-72 480 C-78 524, -84 558, -72 608 L-58 836 L-18 836 L-8 564 L8 564 L18 836 L58 836 L72 608 C84 558, 78 524, 72 480 L84 364 L98 498 C106 516, 125 512, 124 494 L110 330 C104 288, 66 272, 20 264 Z"
+          fill="url(#bodyMatte)" stroke="url(#goldLine)" stroke-width="1.2"/>
+    <!-- Front Contour Lines -->
+    <g stroke="#D6B46A" stroke-opacity="0.58" stroke-width="1" fill="none">
+      <path d="M-92 316 Q0 336 92 316"/>
+      <path d="M-76 392 Q0 412 76 392"/>
+      <path d="M-66 472 Q0 490 66 472"/>
+      <path d="M-72 544 Q0 562 72 544"/>
+      <line x1="0" y1="264" x2="0" y2="564" stroke-dasharray="3 6" stroke-opacity="0.4"/>
+    </g>
+    <text x="0" y="908" text-anchor="middle" fill="#D6B46A" font-family="Plus Jakarta Sans, sans-serif" font-size="13" letter-spacing="4">FRONT VIEW</text>
+  </g>
+
+  <!-- SIDE PROFILE VIEW (Center, x=800) -->
+  <g transform="translate(800, 0)">
+    <ellipse cx="4" cy="186" rx="31" ry="44" fill="url(#bodyMatte)" stroke="url(#goldLine)" stroke-width="1"/>
+    <path d="M-14 226 L12 226 L16 266 L-20 266 Z" fill="url(#bodyMatte)"/>
+    <path d="M-18 266 C-42 276, -54 316, -46 376 C-42 420, -40 456, -48 492 C-58 532, -52 574, -36 624 L-26 836 L18 836 L26 620 C42 570, 48 530, 38 492 C32 464, 48 424, 52 384 C56 332, 42 280, 16 266 Z"
+          fill="url(#bodyMatte)" stroke="url(#goldLine)" stroke-width="1.2"/>
+    <g stroke="#D6B46A" stroke-opacity="0.6" stroke-width="1" fill="none">
+      <path d="M-48 394 Q0 410 50 390"/>
+      <path d="M-44 474 Q0 488 38 472"/>
+      <path d="M-50 546 Q0 560 40 546"/>
+      <line x1="0" y1="226" x2="0" y2="836" stroke-dasharray="3 7" stroke-opacity="0.32"/>
+    </g>
+    <text x="0" y="908" text-anchor="middle" fill="#D6B46A" font-family="Plus Jakarta Sans, sans-serif" font-size="13" letter-spacing="4">SIDE PROFILE</text>
+  </g>
+
+  <!-- BACK VIEW (Right, x=1310) -->
+  <g transform="translate(1310, 0)">
+    <ellipse cx="0" cy="186" rx="33" ry="44" fill="url(#bodyMatte)" stroke="url(#goldLine)" stroke-width="1"/>
+    <path d="M-15 228 L15 228 L20 264 L-20 264 Z" fill="url(#bodyMatte)"/>
+    <path d="M-20 264 C-66 272, -104 288, -110 330 L-124 494 C-125 512, -106 516, -98 498 L-84 364 L-72 480 C-78 524, -84 558, -72 608 L-58 836 L-18 836 L-8 564 L8 564 L18 836 L58 836 L72 608 C84 558, 78 524, 72 480 L84 364 L98 498 C106 516, 125 512, 124 494 L110 330 C104 288, 66 272, 20 264 Z"
+          fill="url(#bodyMatte)" stroke="url(#goldLine)" stroke-width="1.2"/>
+    <!-- Back Spine & Shoulder Blade Contours -->
+    <g stroke="#D6B46A" stroke-opacity="0.58" stroke-width="1" fill="none">
+      <line x1="0" y1="264" x2="0" y2="548" stroke-opacity="0.55"/>
+      <path d="M-86 322 Q-38 358 -12 324"/>
+      <path d="M86 322 Q38 358 12 324"/>
+      <path d="M-66 472 Q0 462 66 472"/>
+      <path d="M-74 548 Q0 536 74 548"/>
+    </g>
+    <text x="0" y="908" text-anchor="middle" fill="#D6B46A" font-family="Plus Jakarta Sans, sans-serif" font-size="13" letter-spacing="4">BACK VIEW</text>
+  </g>
+</svg>

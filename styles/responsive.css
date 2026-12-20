@@ -1,0 +1,188 @@
+/* ==========================================================================
+   AURYZE — Responsive Design System
+   Desktop / Laptop / Tablet / Mobile Compositions
+   ========================================================================== */
+
+/* Smaller Laptops & Tablets Landscape */
+@media (max-width: 1120px) {
+    .pillars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pillar-card,
+    .pillar-card--wide {
+        grid-column: span 1;
+        min-height: 260px;
+    }
+
+    .avatar-showcase {
+        grid-template-columns: 1fr;
+    }
+
+    .journey-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 1.6rem;
+    }
+
+    .devices-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.2rem;
+    }
+
+    .device-frame--featured {
+        transform: translateY(-10px) scale(1.02);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Tablets Portrait */
+@media (max-width: 900px) {
+    .nav-links,
+    .nav-cta {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .hero__layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero__meta {
+        display: none;
+    }
+
+    .statement-grid,
+    .tryon-panel.is-active,
+    .market-groups,
+    .utility-split {
+        grid-template-columns: 1fr;
+    }
+
+    .compare-slider {
+        margin-inline: auto;
+    }
+
+    .timeline {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding-top: 0;
+        padding-left: 3rem;
+    }
+
+    .timeline::before {
+        top: 0.7rem;
+        bottom: 0.7rem;
+        left: 14px;
+        right: auto;
+        width: 1px;
+        height: auto;
+    }
+
+    .timeline-step {
+        padding-top: 0;
+    }
+
+    .timeline-step__marker {
+        left: -3rem;
+        top: 0.35rem;
+    }
+
+    .devices-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .device-frame--featured {
+        transform: none;
+    }
+
+    .device-screen {
+        min-height: 440px;
+    }
+
+    .value-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 640px) {
+    :root {
+        --nav-height: 70px;
+        --section-pad: 4.25rem;
+    }
+
+    .hero {
+        min-height: 100svh;
+        align-items: flex-end;
+        padding-bottom: 3rem;
+    }
+
+    .hero__media img {
+        object-position: 64% 16%;
+    }
+
+    .hero__scrim {
+        background:
+            linear-gradient(
+                180deg,
+                rgba(8, 8, 8, 0.52) 0%,
+                rgba(8, 8, 8, 0.25) 32%,
+                rgba(8, 8, 8, 0.86) 64%,
+                rgba(8, 8, 8, 0.98) 100%
+            );
+    }
+
+    .hero__actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero__actions .btn {
+        width: 100%;
+    }
+
+    .statement-stats {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .pillars-grid,
+    .value-grid,
+    .journey-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .tryon-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+    }
+
+    .tryon-tab {
+        padding: 0.72rem 0.65rem;
+        font-size: 0.64rem;
+    }
+
+    .market-group,
+    .estimator-card,
+    .modal__dialog {
+        padding: 1.55rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

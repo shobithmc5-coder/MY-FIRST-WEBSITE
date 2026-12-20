@@ -1,0 +1,241 @@
+/* ==========================================================================
+   AURYZE — Motion & Cinematic Keyframes
+   Hardware-accelerated, restrained, reduced-motion safe
+   ========================================================================== */
+
+/* Preloader Curtain */
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    background: var(--bg-obsidian);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    transition:
+        opacity 700ms var(--ease-luxury),
+        visibility 700ms var(--ease-luxury);
+}
+
+.preloader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.preloader__wordmark {
+    font-family: var(--font-serif);
+    font-size: clamp(2.1rem, 5vw, 3.6rem);
+    font-weight: 500;
+    letter-spacing: 0.42em;
+    text-indent: 0.42em;
+    color: transparent;
+    background: linear-gradient(
+        110deg,
+        var(--gold-metallic) 15%,
+        var(--ivory) 42%,
+        var(--gold) 58%,
+        var(--gold-metallic) 85%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: goldSheen 1.8s var(--ease-luxury) infinite;
+}
+
+.preloader__line {
+    width: 140px;
+    height: 1px;
+    background: var(--hairline-strong);
+    position: relative;
+    overflow: hidden;
+}
+
+.preloader__line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    animation: preloaderSweep 1.2s var(--ease-luxury) infinite;
+}
+
+@keyframes goldSheen {
+    0% {
+        background-position: 120% 0;
+    }
+    100% {
+        background-position: -120% 0;
+    }
+}
+
+@keyframes preloaderSweep {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Wordmark Gold Pass */
+.wordmark-shimmer {
+    background: linear-gradient(
+        110deg,
+        var(--ivory) 0%,
+        var(--ivory) 35%,
+        var(--gold) 50%,
+        var(--ivory) 65%,
+        var(--ivory) 100%
+    );
+    background-size: 240% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: wordmarkSweep 7s ease-in-out infinite;
+}
+
+@keyframes wordmarkSweep {
+    0%,
+    65% {
+        background-position: 120% 0;
+    }
+    100% {
+        background-position: -120% 0;
+    }
+}
+
+/* Scroll Indicator Pulse */
+@keyframes scrollLine {
+    0% {
+        transform: scaleY(0);
+        transform-origin: top;
+        opacity: 0;
+    }
+    35% {
+        transform: scaleY(1);
+        transform-origin: top;
+        opacity: 1;
+    }
+    70% {
+        transform: scaleY(1);
+        transform-origin: bottom;
+        opacity: 1;
+    }
+    100% {
+        transform: scaleY(0);
+        transform-origin: bottom;
+        opacity: 0;
+    }
+}
+
+/* Ambient Light Drift */
+@keyframes ambientDrift {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.45;
+    }
+    50% {
+        transform: translate3d(2%, -3%, 0) scale(1.06);
+        opacity: 0.7;
+    }
+}
+
+/* Reveal Animations */
+.reveal {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0);
+    transition:
+        opacity 900ms var(--ease-luxury),
+        transform 900ms var(--ease-luxury);
+    will-change: opacity, transform;
+}
+
+.reveal--left {
+    transform: translate3d(-34px, 0, 0);
+}
+
+.reveal--right {
+    transform: translate3d(34px, 0, 0);
+}
+
+.reveal--scale {
+    transform: scale(0.96);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Stagger Utilities */
+.delay-1 {
+    transition-delay: 80ms;
+}
+.delay-2 {
+    transition-delay: 160ms;
+}
+.delay-3 {
+    transition-delay: 240ms;
+}
+.delay-4 {
+    transition-delay: 320ms;
+}
+.delay-5 {
+    transition-delay: 400ms;
+}
+
+/* Subtle Hero Ken Burns Scale */
+@keyframes heroBreathe {
+    0% {
+        transform: scale(1.04);
+    }
+    100% {
+        transform: scale(1.0);
+    }
+}
+
+.hero__media img {
+    animation: heroBreathe 10s var(--ease-luxury) both;
+}
+
+/* Live Pulse Dot */
+@keyframes pulseDot {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(214, 180, 106, 0.55);
+    }
+    50% {
+        box-shadow: 0 0 0 7px rgba(214, 180, 106, 0);
+    }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .preloader {
+        display: none;
+    }
+
+    .cursor-glow {
+        display: none;
+    }
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="44%" r="38%">
+      <stop offset="0%" stop-color="#F4EFE5" stop-opacity="0.28"/>
+      <stop offset="30%" stop-color="#D6B46A" stop-opacity="0.22"/>
+      <stop offset="68%" stop-color="#B99350" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurBig" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="#080808"/>
+  <circle cx="800" cy="390" r="420" fill="url(#halo)"/>
+  <circle cx="800" cy="390" r="245" stroke="#D6B46A" stroke-opacity="0.22" stroke-width="1"/>
+  <circle cx="800" cy="390" r="350" stroke="#D6B46A" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="3 12"/>
+  <ellipse cx="800" cy="420" rx="180" ry="220" fill="#D6B46A" opacity="0.12" filter="url(#blurBig)"/>
+  <!-- Poetic Backlit Couture Silhouette -->
+  <ellipse cx="800" cy="240" rx="34" ry="44" fill="#080808" stroke="#D6B46A" stroke-opacity="0.45" stroke-width="1"/>
+  <path d="M770 294 C724 312, 686 334, 672 380 L618 900 L982 900 L928 380 C914 334, 876 312, 830 294 Z"
+        fill="#080808" stroke="#D6B46A" stroke-opacity="0.42" stroke-width="1.2"/>
+</svg>

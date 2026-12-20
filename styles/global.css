@@ -1,0 +1,488 @@
+/* ==========================================================================
+   AURYZE — Global Design System & Tokens
+   Palette: Obsidian Black × Champagne Gold × Warm Ivory
+   ========================================================================== */
+
+:root {
+    /* Core Brand Palette */
+    --bg-obsidian: #080808;
+    --bg-deep: #0D0D0D;
+    --bg-elevated: #141414;
+    --bg-card: rgba(18, 18, 18, 0.72);
+    --bg-glass: rgba(13, 13, 13, 0.78);
+
+    /* Gold Accents (used selectively) */
+    --gold: #D6B46A;
+    --gold-metallic: #B99350;
+    --gold-soft: rgba(214, 180, 106, 0.14);
+    --gold-border: rgba(214, 180, 106, 0.28);
+    --gold-border-strong: rgba(214, 180, 106, 0.58);
+    --gold-glow: rgba(214, 180, 106, 0.18);
+
+    /* Neutral Typography & Surfaces */
+    --ivory: #F4EFE5;
+    --soft-white: #EDEBE6;
+    --graphite: #292929;
+    --hairline: rgba(237, 235, 230, 0.1);
+    --hairline-strong: rgba(237, 235, 230, 0.18);
+    --muted: #898989;
+    --muted-light: #B2AFA8;
+
+    /* Status Tones */
+    --status-live: #7FC8A9;
+    --status-planned: #D6B46A;
+
+    /* Typography */
+    --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-display: "Bebas Neue", Impact, sans-serif;
+
+    /* Layout & Spacing */
+    --container-max: 1320px;
+    --container-narrow: 980px;
+    --nav-height: 82px;
+    --section-pad: clamp(5rem, 10vw, 9.5rem);
+    --gutter: clamp(1.25rem, 4vw, 3.5rem);
+
+    /* Motion */
+    --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+    --t-fast: 240ms;
+    --t-med: 480ms;
+    --t-slow: 900ms;
+
+    /* Radii */
+    --radius-sm: 4px;
+    --radius-md: 10px;
+    --radius-lg: 18px;
+    --radius-pill: 999px;
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    background-color: var(--bg-obsidian);
+    color: var(--soft-white);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+}
+
+body {
+    background-color: var(--bg-obsidian);
+    color: var(--soft-white);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.65;
+    overflow-x: clip;
+    position: relative;
+}
+
+body.no-scroll {
+    overflow: hidden;
+}
+
+/* Subtle Grain Texture Overlay */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 900;
+    opacity: 0.025;
+    background-image: radial-gradient(rgba(244, 239, 229, 0.7) 0.5px, transparent 0.5px);
+    background-size: 3px 3px;
+}
+
+/* Selection */
+::selection {
+    background-color: var(--gold);
+    color: var(--bg-obsidian);
+}
+
+/* Skip Link for Accessibility */
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 1rem;
+    z-index: 2000;
+    padding: 0.75rem 1.25rem;
+    background: var(--gold);
+    color: var(--bg-obsidian);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: top var(--t-fast) var(--ease-snappy);
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* Focus Visible */
+:focus-visible {
+    outline: 1.5px solid var(--gold);
+    outline-offset: 3px;
+}
+
+img,
+picture,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+/* Layout Containers */
+.container {
+    width: min(100% - (var(--gutter) * 2), var(--container-max));
+    margin-inline: auto;
+}
+
+.container-narrow {
+    width: min(100% - (var(--gutter) * 2), var(--container-narrow));
+    margin-inline: auto;
+}
+
+.section {
+    position: relative;
+    padding-block: var(--section-pad);
+    overflow-x: clip;
+}
+
+.section--deep {
+    background-color: var(--bg-deep);
+}
+
+.section--obsidian {
+    background-color: var(--bg-obsidian);
+}
+
+.section-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--hairline-strong) 20%,
+        var(--gold-border) 50%,
+        var(--hairline-strong) 80%,
+        transparent 100%
+    );
+}
+
+/* Editorial Typography Utilities */
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+}
+
+.eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.eyebrow--center {
+    justify-content: center;
+}
+
+.eyebrow--center::after {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.headline-xl {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(3.1rem, 7.6vw, 7.25rem);
+    line-height: 0.94;
+    letter-spacing: -0.02em;
+    color: var(--ivory);
+}
+
+.headline-lg {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 5.2vw, 4.7rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    color: var(--ivory);
+}
+
+.headline-md {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.12;
+    color: var(--ivory);
+}
+
+.headline-italic {
+    font-style: italic;
+    color: var(--gold);
+}
+
+.display-num {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+    line-height: 0.9;
+}
+
+.gold-text {
+    color: var(--gold);
+}
+
+.lead {
+    font-size: clamp(1.02rem, 1.4vw, 1.22rem);
+    line-height: 1.72;
+    color: var(--muted-light);
+    font-weight: 300;
+}
+
+.body-copy {
+    font-size: 0.97rem;
+    line-height: 1.72;
+    color: var(--muted-light);
+    font-weight: 300;
+}
+
+.fine-print {
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+}
+
+/* Section Headers */
+.section-header {
+    max-width: 780px;
+    margin-bottom: clamp(2.8rem, 5vw, 4.5rem);
+}
+
+.section-header--center {
+    text-align: center;
+    margin-inline: auto;
+}
+
+.section-header .lead {
+    margin-top: 1.25rem;
+}
+
+/* Luxury Buttons */
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.98rem 2.15rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    overflow: hidden;
+    transition:
+        transform var(--t-fast) var(--ease-snappy),
+        color var(--t-fast) var(--ease-snappy),
+        background-color var(--t-fast) var(--ease-snappy),
+        border-color var(--t-fast) var(--ease-snappy),
+        box-shadow var(--t-med) var(--ease-luxury);
+}
+
+.btn svg {
+    width: 15px;
+    height: 15px;
+    transition: transform var(--t-fast) var(--ease-snappy);
+}
+
+.btn:hover svg {
+    transform: translateX(3px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #DEC17C 0%, var(--gold) 45%, var(--gold-metallic) 100%);
+    color: #080808;
+    border: 1px solid rgba(244, 239, 229, 0.25);
+    box-shadow: 0 10px 30px rgba(214, 180, 106, 0.16);
+}
+
+.btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.35) 50%,
+        transparent 80%
+    );
+    transform: translateX(-120%);
+    transition: transform 650ms var(--ease-luxury);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 38px rgba(214, 180, 106, 0.28);
+}
+
+.btn-primary:hover::before {
+    transform: translateX(120%);
+}
+
+.btn-secondary {
+    background: rgba(13, 13, 13, 0.55);
+    color: var(--ivory);
+    border: 1px solid var(--gold-border);
+    backdrop-filter: blur(8px);
+}
+
+.btn-secondary:hover {
+    border-color: var(--gold);
+    background: rgba(214, 180, 106, 0.09);
+    color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.btn-ghost {
+    padding: 0.55rem 0;
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold-border);
+    border-radius: 0;
+}
+
+.btn-ghost:hover {
+    border-color: var(--gold);
+    color: var(--ivory);
+}
+
+/* Status Pill */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.72rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: 1px solid var(--hairline-strong);
+    color: var(--muted-light);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.status-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
+.status-badge--live {
+    border-color: rgba(127, 200, 169, 0.32);
+    color: #B4E2CD;
+    background: rgba(127, 200, 169, 0.07);
+}
+
+.status-badge--live::before {
+    background: var(--status-live);
+}
+
+.status-badge--demo {
+    border-color: var(--gold-border);
+    color: var(--gold);
+    background: rgba(214, 180, 106, 0.06);
+}
+
+/* Scroll Progress Bar */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    z-index: 1200;
+    background: rgba(255, 255, 255, 0.04);
+    pointer-events: none;
+}
+
+.scroll-progress__bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold-metallic), var(--gold), var(--ivory));
+    transform-origin: left center;
+    will-change: width;
+}
+
+/* Subtle Desktop Cursor Glow */
+.cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 490px;
+    height: 490px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 5;
+    background: radial-gradient(circle, rgba(214, 180, 106, 0.08) 0%, transparent 65%);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 400ms ease;
+    will-change: transform;
+}

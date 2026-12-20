@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <radialGradient id="studioBg" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#1E1D1B"/>
+      <stop offset="65%" stop-color="#0E0E0E"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </radialGradient>
+    <linearGradient id="teeGrad" x1="250" y1="300" x2="560" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E2E2E"/>
+      <stop offset="50%" stop-color="#1B1B1B"/>
+      <stop offset="100%" stop-color="#101010"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#studioBg)"/>
+  <circle cx="400" cy="400" r="290" stroke="#EDEBE6" stroke-opacity="0.06" stroke-width="1"/>
+  <!-- Minimalist Subject in Base Fitted Tee -->
+  <ellipse cx="400" cy="212" rx="68" ry="86" fill="#1F1D1B" stroke="#898989" stroke-opacity="0.35" stroke-width="1.2"/>
+  <path d="M366 290 L434 290 L444 352 L356 352 Z" fill="#1A1917"/>
+  <!-- Base Charcoal Crewneck Tee -->
+  <path d="M356 346
+           C286 358, 224 388, 198 446
+           L148 708 L236 724 L268 548
+           L254 980 L546 980 L532 548
+           L564 724 L652 708 L602 446
+           C576 388, 514 358, 444 346
+           Q400 398 356 346 Z"
+        fill="url(#teeGrad)" stroke="#EDEBE6" stroke-opacity="0.18" stroke-width="1.2"/>
+  <path d="M354 348 Q400 404 446 348" stroke="#EDEBE6" stroke-opacity="0.28" stroke-width="2" fill="none"/>
+  <!-- Subtle Measurement Guide Overlay -->
+  <g stroke="#898989" stroke-opacity="0.3" stroke-width="0.9" stroke-dasharray="4 8">
+    <line x1="196" y1="450" x2="604" y2="450"/>
+    <line x1="256" y1="628" x2="544" y2="628"/>
+    <line x1="248" y1="810" x2="552" y2="810"/>
+  </g>
+</svg>
