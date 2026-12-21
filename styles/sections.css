@@ -142,12 +142,12 @@
     position: fixed;
     inset: 0;
     z-index: 990;
-    background: rgba(8, 8, 8, 0.98);
-    backdrop-filter: blur(22px);
+    background: var(--bg-obsidian);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 6rem var(--gutter) 3rem;
+    padding: 6rem var(--gutter) calc(2rem + env(safe-area-inset-bottom));
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -160,16 +160,26 @@
     pointer-events: auto;
 }
 
+.mobile-drawer > * {
+    flex-shrink: 0;
+}
+
 .mobile-drawer nav {
+    margin-top: auto;
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.mobile-drawer > button {
+    margin-bottom: auto;
 }
 
 .mobile-drawer nav a {
     font-family: var(--font-serif);
-    font-size: clamp(2rem, 8vw, 3rem);
+    font-size: clamp(1.5rem, min(8vw, 4vh), 3rem);
+    line-height: 1.25;
     font-weight: 400;
     color: var(--ivory);
     padding: 0.45rem 0;

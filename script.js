@@ -170,9 +170,17 @@
         mobileDrawer.classList.toggle("is-open", isOpen);
         mobileDrawer.setAttribute("aria-hidden", String(!isOpen));
         document.body.classList.toggle("no-scroll", isOpen);
+        if (isOpen) mobileDrawer.scrollTop = 0;
+        document.querySelector("main").inert = isOpen;
     }
 
     if (menuToggle && mobileDrawer) {
+        document.querySelector(".site-header .brand-mark").addEventListener("click", () => {
+            if (mobileDrawer.classList.contains("is-open")) setDrawerOpen(false);
+        });
+        window.matchMedia("(max-width: 900px)").addEventListener("change", event => {
+            if (!event.matches && mobileDrawer.classList.contains("is-open")) setDrawerOpen(false);
+        });
         menuToggle.addEventListener("click", () => {
             const expanded = menuToggle.getAttribute("aria-expanded") === "true";
             setDrawerOpen(!expanded);

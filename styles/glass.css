@@ -1,10 +1,12 @@
 .site-header,.site-header.is-scrolled{background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
 .site-header .nav-inner{pointer-events:auto;border:1px solid transparent;border-radius:36px;padding:7px 10px 7px 22px;width:94%;max-width:1540px;transition:background .35s,box-shadow .35s,border-color .35s}
-.site-header.is-scrolled .nav-inner{
- background:linear-gradient(115deg,#ffedd62b,#ffffff0b 48%,#ffc99520),#241d1b70;
- backdrop-filter:blur(26px) saturate(165%);-webkit-backdrop-filter:blur(26px) saturate(165%);
- border-color:#fff5;box-shadow:inset 0 1px 1px #fff4,inset 0 -1px 2px #fff1,0 8px 30px #0003;text-shadow:0 1px 5px #000
-}
+.site-header.is-scrolled .nav-inner{pointer-events:none}
+.site-header.is-scrolled .brand-mark,
+.site-header.is-scrolled .nav-links,
+.site-header.is-scrolled .nav-cta{pointer-events:auto;filter:drop-shadow(0 1px 4px #000)}
+.site-header.is-scrolled .menu-toggle[aria-expanded="false"]{display:none}
+.site-header .menu-toggle[aria-expanded="true"]{pointer-events:auto}
+.site-header:has(.menu-toggle[aria-expanded="true"]){background:var(--bg-obsidian);touch-action:none}
 .site-header .menu-toggle{border-radius:50%;background:#ffffff0c}
 .cover{--tone:#6d391a;background:radial-gradient(ellipse at 75% 50%,var(--tone),#120c0a 76%)}
 .cover:before{background:linear-gradient(0deg,#090607ed,transparent 32%),linear-gradient(90deg,#0a0606cc,transparent 72%),radial-gradient(ellipse at 15% 75%,color-mix(in srgb,var(--tone) 34%,transparent),transparent 60%)}
