@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AURYZE — Experience the Future of Virtual Fitting</title>
@@ -609,7 +611,7 @@
                         <button type="button" class="btn btn-primary" data-open-waitlist="app-showcase-primary">
                             Get the AURYZE Experience
                         </button>
-                        <button type="button" class="btn btn-secondary" onclick="location.hash='avatar'">
+                        <button type="button" class="btn btn-secondary" data-go-avatar>
                             Explore Fit Studio
                         </button>
                     </div>
@@ -845,27 +847,27 @@
                 Coming soon for iOS and Android. Preview only. No email is sent and no details are saved.
             </p>
 
-            <form class="modal__form" id="contact-form" novalidate>
+            <form class="modal__form" id="contact-form" method="post" novalidate>
                 <div>
                     <label class="form-label" for="name">Full Name</label>
-                    <input class="form-input" type="text" id="name" name="name" placeholder="Your name" required>
+                    <input class="form-input" type="text" id="name" name="name" maxlength="100" autocomplete="name" placeholder="Your name" required>
                 </div>
                 <div>
                     <label class="form-label" for="email">Email Address</label>
-                    <input class="form-input" type="email" id="email" name="email" placeholder="you@domain.com" required>
+                    <input class="form-input" type="email" id="email" name="email" maxlength="254" autocomplete="email" placeholder="you@domain.com" required>
                 </div>
                 <div>
                     <label class="form-label" for="message">What excites you most?</label>
-                    <textarea class="form-textarea" id="message" name="message" rows="3" placeholder="e.g. AI photo try-on, sizing across Indian stores, 3D fit preview" required></textarea>
+                    <textarea class="form-textarea" id="message" name="message" maxlength="1000" rows="3" placeholder="e.g. AI photo try-on, sizing across Indian stores, 3D fit preview" required></textarea>
                 </div>
                 <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.35rem;">
-                    Check sample entry
+                    Apply for early access
                 </button>
                 <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
             </form>
         </div>
     </div>
 
-    <script src="script.js?v=fit4" defer></script>
+    <script src="script.js?v=form6" defer></script>
 </body>
 </html>

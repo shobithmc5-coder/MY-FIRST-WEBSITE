@@ -383,7 +383,16 @@
         }
     });
 
+    document.querySelector('[data-go-avatar]')?.addEventListener('click', () => {
+        location.hash = 'avatar';
+    });
+
     if (contactForm && formFeedback) {
+        function showFeedback(message, state) {
+            formFeedback.textContent = message;
+            formFeedback.className = "form-feedback " + state;
+            formFeedback.scrollIntoView({block: "nearest"});
+        }
         contactForm.addEventListener("submit", (event) => {
             event.preventDefault();
             const name = document.getElementById("name").value.trim();
@@ -393,26 +402,21 @@
             formFeedback.className = "form-feedback";
 
             if (name.length < 2) {
-                formFeedback.textContent = "Please enter your name (at least 2 characters).";
-                formFeedback.classList.add("is-error");
+                showFeedback("Please enter your name (at least 2 characters).", "is-error");
                 return;
             }
 
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                formFeedback.textContent = "Please enter a valid email address.";
-                formFeedback.classList.add("is-error");
+                showFeedback("Please enter a valid email address.", "is-error");
                 return;
             }
 
             if (message.length < 4) {
-                formFeedback.textContent = "Please share a short note about what you are looking forward to.";
-                formFeedback.classList.add("is-error");
+                showFeedback("Please share a short note about what you are looking forward to.", "is-error");
                 return;
             }
 
-            formFeedback.textContent = `Entry checked. No email was sent and you have not been registered.`;
-            formFeedback.classList.add("is-success");
-            contactForm.reset();
+            showFeedback("Thanks for your interest in AURYZE! This is a preview; no application was submitted.", "is-success");
         });
     }
 })();
